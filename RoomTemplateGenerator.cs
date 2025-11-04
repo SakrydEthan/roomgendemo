@@ -23,13 +23,19 @@ public class RoomTemplateGenerator : MonoBehaviour {
         Transform[] children = transform.GetComponentsInChildren<Transform>();
 
         RoomTemplate template = ScriptableObject.CreateInstance<RoomTemplate>();
-        template.name = $"Room Template "+AssetDatabase.FindAssets("t:RoomTemplate").Length;
+        //template.name = $"Room Template "+AssetDatabase.FindAssets("t:RoomTemplate").Length;
+        int tempInd = AssetDatabase.FindAssets("t:RoomTemplate").Length;
+        AssetDatabase.CreateAsset(template, $"Assets/Resources/RoomTemplate{tempInd}.asset");
+        AssetDatabase.SaveAssets();
         
         foreach(Transform _transform in children) {
             if(_transform.gameObject != null && _transform != transform) {
                 GameObject go = PrefabUtility.GetPrefabParent(_transform.gameObject) as GameObject;
                 Debug.Log("parent prefab: "+go.name);
                 roomObjects.Add(go);
+
+                template.AddRoomObject(new RoomObjectData(go, _transform.position, 
+                    _transform.eulerAngles, _transform.localScale));
             }
             else {
                 Debug.Log("null");
