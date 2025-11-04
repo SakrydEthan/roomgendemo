@@ -1,0 +1,28 @@
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+[CreateAssetMenu(fileName="RoomTemplate", menuName="Create Room Template", order=1)]
+public class RoomTemplate : ScriptableObject {
+    public List<RoomObject> objects;
+
+    #if UNITY_EDITOR
+    [ContextMenu("Add Room Object")]
+    private void AddRoomObject()
+    {
+        RoomObject obj = ScriptableObject.CreateInstance<RoomObject>();
+        obj.name = $"Room Object {objects.Count+1}";
+        obj.parentTemplate = this;
+        objects.Add(obj);
+
+        AssetDatabase.AddObjectToAsset(obj, this);
+        AssetDatabase.SaveAssets();
+        
+        EditorUtility.SetDirty(obj);
+    }
+    #endif
+}
