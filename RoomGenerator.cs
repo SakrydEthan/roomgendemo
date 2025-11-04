@@ -7,6 +7,7 @@ using UnityEditor;
 
 public class RoomGenerator : MonoBehaviour {
     public RoomTemplate template;
+    public GameObject parentPrefab;
 
     void Start() {
         //GenerateRoom();
@@ -16,10 +17,12 @@ public class RoomGenerator : MonoBehaviour {
     #if UNITY_EDITOR
     [ContextMenu("Generate Room")]
     public void GenerateRoom() {
+        GameObject go = Instantiate(parentPrefab) as GameObject;
         foreach(RoomObject obj in template.objects) {
-            GameObject go = Instantiate(obj.data.go, obj.data.pos, Quaternion.identity) as GameObject;
-            go.transform.localScale = obj.data.scale;
-            go.transform.Rotate(obj.data.rot);
+            obj.CreateRoomObject(go.transform);
+            //GameObject go = Instantiate(obj.data.go, obj.data.pos+transform.position, Quaternion.identity) as GameObject;
+            //go.transform.localScale = obj.data.scale;
+            //go.transform.Rotate(obj.data.rot);
         }
     }
     #endif

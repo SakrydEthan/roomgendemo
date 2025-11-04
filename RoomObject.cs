@@ -6,4 +6,11 @@ using System.Collections.Generic;
 public class RoomObject : ScriptableObject {
     public RoomTemplate parentTemplate;
     [SerializeReference] public RoomObjectData data;
+
+    public virtual void CreateRoomObject(Transform parent) {
+        GameObject go = Instantiate(data.go, parent, false) as GameObject;
+        go.transform.localPosition = data.pos;
+        go.transform.localScale = data.scale;
+        go.transform.Rotate(data.rot);
+    }
 }

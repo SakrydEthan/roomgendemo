@@ -23,7 +23,6 @@ public class RoomTemplateGenerator : MonoBehaviour {
         Transform[] children = transform.GetComponentsInChildren<Transform>();
 
         RoomTemplate template = ScriptableObject.CreateInstance<RoomTemplate>();
-        //template.name = $"Room Template "+AssetDatabase.FindAssets("t:RoomTemplate").Length;
         int tempInd = AssetDatabase.FindAssets("t:RoomTemplate").Length;
         AssetDatabase.CreateAsset(template, $"Assets/Resources/RoomTemplate{tempInd}.asset");
         AssetDatabase.SaveAssets();
@@ -39,8 +38,7 @@ public class RoomTemplateGenerator : MonoBehaviour {
             }
             else {
                 Debug.Log("null");
-            }
-            
+            }            
         }
         
 
