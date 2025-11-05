@@ -8,7 +8,7 @@ using UnityEditor;
 
 [CreateAssetMenu(fileName="RoomTemplate", menuName="Create Room Template", order=1)]
 public class RoomTemplate : ScriptableObject {
-    public List<RoomObject> objects = new List<RoomObject>();
+    [SerializeReference] public List<RoomObject> objects = new List<RoomObject>();
 
     #if UNITY_EDITOR
     [ContextMenu("Add Room Object")]
@@ -37,6 +37,17 @@ public class RoomTemplate : ScriptableObject {
         AssetDatabase.SaveAssets();
         
         EditorUtility.SetDirty(obj);
+    }
+
+    public void AddRoomObject(RoomObject room) {
+        room.name = $"Room Object {objects.Count+1}";
+        room.parentTemplate = this;
+        objects.Add(room);
+
+        AssetDatabase.AddObjectToAsset(room, this);
+        AssetDatabase.SaveAssets();
+        
+        EditorUtility.SetDirty(room);
     }
     #endif
 }

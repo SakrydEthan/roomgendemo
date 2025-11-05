@@ -4,8 +4,8 @@ using UnityEditor;
 public class RoomObjectGO : MonoBehaviour {
 
     public virtual RoomObjectData CreateData() {
-        return new RoomObjectData(gameObject, transform.position, 
-            transform.rotation.eulerAngles, transform.localScale);
+        return new RoomObjectData((GameObject)PrefabUtility.GetPrefabParent(gameObject), 
+            transform.position, transform.rotation.eulerAngles, transform.localScale);
     }
 
     public virtual RoomObject CreateRoomObjectSO() {

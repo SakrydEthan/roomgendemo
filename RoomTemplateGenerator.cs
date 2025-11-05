@@ -29,12 +29,17 @@ public class RoomTemplateGenerator : MonoBehaviour {
         
         foreach(Transform _transform in children) {
             if(_transform.gameObject != null && _transform != transform) {
-                GameObject go = PrefabUtility.GetPrefabParent(_transform.gameObject) as GameObject;
-                Debug.Log("parent prefab: "+go.name);
-                roomObjects.Add(go);
+                if(_transform.GetComponent<RandomRoomObjectGO>() != null) {
+                    template.AddRoomObject(_transform.GetComponent<RandomRoomObjectGO>().CreateRoomObjectSO());
+                }
+                else {
+                    GameObject go = PrefabUtility.GetPrefabParent(_transform.gameObject) as GameObject;
+                    Debug.Log("parent prefab: "+go.name);
+                    roomObjects.Add(go);
 
-                template.AddRoomObject(new RoomObjectData(go, _transform.position, 
-                    _transform.eulerAngles, _transform.localScale));
+                    template.AddRoomObject(new RoomObjectData(go, _transform.position, 
+                        _transform.eulerAngles, _transform.localScale));
+                }
             }
             else {
                 Debug.Log("null");

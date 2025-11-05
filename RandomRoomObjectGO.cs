@@ -5,11 +5,10 @@ public class RandomRoomObjectGO : RoomObjectGO {
     public float chance = 50f;
 
     public virtual RoomObject CreateRoomObjectSO() {
-        GameObject go = PrefabUtility.GetPrefabParent(gameObject) as GameObject;
-        RoomObjectData data = CreateData();
-        RoomObject obj = ScriptableObject.CreateInstance<RoomObject>();
-        obj.data = data;
+        RandomRoomObject obj = ScriptableObject.CreateInstance<RandomRoomObject>();
+        obj.data = CreateData();
+        obj.chance = chance;
         
-        return obj;
+        return obj as RandomRoomObject;
     }
 }
